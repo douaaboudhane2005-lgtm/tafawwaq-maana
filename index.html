@@ -464,7 +464,7 @@
 
     const STORAGE_KEY = "tafawwaq_maana_records_v4";
     const SHEETS_KEY = "tafawwaq_sheets_url_v4";
-
+    const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzmS0XmBs9yZlU-OCxWS3G0f6Hq5jVDBuuI7tQSWUvcwctADIfZUOBYwZIl_ZCRLLpRrw/exec";
     const wilayaSel = document.getElementById("wilaya");
     WILAYAS.forEach(w => {
       const opt = document.createElement("option");
@@ -619,7 +619,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(recs));
       renderRecords();
 
-      const hook = sheetsInput.value.trim();
+      const hook = sheetsInput.value.trim() || DEFAULT_SHEETS_URL;
       if (hook) {
         try {
           await fetch(hook, {
