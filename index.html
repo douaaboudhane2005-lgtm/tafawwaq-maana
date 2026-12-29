@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفوق معنا | منصة التسجيل والدروس الخصوصية</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #059669;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 10px; font-size: 2.1rem; }
+    header p { margin: 0 auto 20px; max-width: 720px; opacity: 0.95; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 28px 18px 60px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.04);
+    }
+    .card h2, .card h3 { margin-top: 0; color: var(--primary-dark); }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn.secondary { background: #eef2ff; color: var(--primary-dark); }
+    .btn.green { background: var(--accent); color: #fff; }
+    .btn.whatsapp { background: var(--wa); color: #fff; }
+    .btn.whatsapp:hover { background: var(--wa-dark); }
+    .btn.small { padding: 6px 10px; font-size: 0.82rem; }
+    form .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      background: #fff;
+    }
+    .msg {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      display: none;
+      font-weight: 600;
+    }
+    .msg.ok {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .msg-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: right; }
+    th { background: #f8fafc; }
+    .table-wrap { overflow-x: auto; }
+    footer { text-align: center; color: var(--muted); padding: 24px 16px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">عرض رمزي: 100 ألف سنتيم (1000 دج) لـ 4 حصص — كل حصة ساعتان</div>
+    <h1>منصة تفوق معنا</h1>
+    <p>مرافقة دراسية منظمة في اللغة العربية والرياضيات مع أساتذة متخصصين وروابط تسجيل مباشرة لكل مستوى.</p>
+  </header>
+
+  <main class="container">
+    <section class="grid" style="margin-bottom: 24px;">
+      <article class="card">
+        <h2>اللغة العربية — التعليم الثانوي</h2>
+        <p class="meta">أستاذة بخبرة تفوق 20 سنة في التدريس والتحضير الرسمي.</p>
+        <div class="links" id="arabicLinks"></div>
+      </article>
+
+      <article class="card">
+        <h2>الرياضيات — الطور المتوسط</h2>
+        <p class="meta">الأستاذة <strong> </strong> (دعاء) — طالبة طب ومدرّسة دروس خصوصية.</p>
+        <div class="links" id="mathLinks"></div>
+      </article>
+    </section>
+
+    <section class="card" id="registerSection" style="margin-bottom: 24px;">
+      <h2>استمارة التسجيل المباشر</h2>
+      <p class="meta" id="selectedTrack">المستوى المحدد حالياً: عام (يمكنك تغييره من القائمة أو عبر روابط المستويات)</p>
+      <form id="regForm">
+        <div class="row">
+          <div>
+            <label for="firstName">الاسم</label>
+            <input id="firstName" required placeholder="مثال: أمينة" />
+          </div>
+          <div>
+            <label for="lastName">اللقب</label>
+            <input id="lastName" required placeholder="مثال: بن علي" />
+          </div>
+          <div>
+            <label for="year">السنة الدراسية</label>
+            <select id="year" required>
+              <option value="">اختر السنة</option>
+              <option>الأولى متوسط</option>
+              <option>الثانية متوسط</option>
+              <option>الثالثة متوسط</option>
+              <option>الرابعة متوسط (BEM)</option>
+              <option>الثانوي / البكالوريا</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+          <div>
+            <label for="wilaya">الولاية المقيم فيها</label>
+            <select id="wilaya" required></select>
+          </div>
+          <div>
+            <label for="phone">رقم هاتف الولي</label>
+            <input id="phone" type="tel" required pattern="^(05|06|07)[0-9]{8}$" placeholder="0550123456 أو 06/07..." />
+          </div>
+          <div>
+            <label for="level">المستوى والمادة المطلوبة</label>
+            <select id="level" required>
+              <option value="العربية - BEM">اللغة العربية — BEM</option>
+              <option value="العربية - البكالوريا">اللغة العربية — البكالوريا</option>
+              <option value="الرياضيات - 1 متوسط">الرياضيات — السنة 1 متوسط</option>
+              <option value="الرياضيات - 2 متوسط">الرياضيات — السنة 2 متوسط</option>
+              <option value="الرياضيات - 3 متوسط">الرياضيات — السنة 3 متوسط</option>
+              <option value="الرياضيات - BEM">الرياضيات — BEM</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn green">تأكيد التسجيل</button>
+          <button type="button" class="btn whatsapp" id="sendWhatsappNow">تأكيد عبر واتساب مباشرة</button>
+          <button type="button" class="btn secondary" id="copyCurrentLink">نسخ رابط هذا المستوى</button>
+        </div>
+
+        <div class="msg ok" id="regMsg">
+          <div id="regMsgText"></div>
+          <div class="msg-actions" id="regMsgActions"></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="adminSection">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h3 style="margin-bottom:4px;">سجل المسجلين وإعدادات المنصة</h3>
+          <p class="meta" style="margin:0;">يُحفظ محلياً كنسخة احتياطية، ويمكن ربطه بـ Google Sheets وواتساب.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn small secondary" id="exportCsv">تصدير CSV</button>
+          <button type="button" class="btn small secondary" id="clearData">مسح السجل المحلي</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <div>
+          <label for="whatsappNumber">رقم الواتساب لاستقبال التأكيدات (بدون + أو 00، مثال: 213550123456)</label>
+          <input id="whatsappNumber" placeholder="213550123456" />
+        </div>
+        <div>
+          <label for="sheetsUrl">رابط Google Apps Script (اختياري للإرسال التلقائي إلى Sheets)</label>
+          <input id="sheetsUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المرجع</th>
+              <th>الاسم واللقب</th>
+              <th>السنة</th>
+              <th>الولاية</th>
+              <th>هاتف الولي</th>
+              <th>المادة والمستوى</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>تفوق معنا — 100 ألف سنتيم / 4 حصص (ساعتان لكل حصة)</footer>
+
+  <script>
+    // ضعي رقمك الافتراضي هنا بصيغة دولية بدون + (مثال: 213550123456)
+    const DEFAULT_WHATSAPP = "";
+
+    const WILAYAS = [
+      "01 أدرار","02 الشلف","03 الأغواط","04 أم البواقي","05 باتنة","06 بجاية","07 بسكرة","08 بشار","09 البليدة","10 البويرة",
+      "11 تمنراست","12 تبسة","13 تلمسان","14 تيارت","15 تيزي وزو","16 الجزائر","17 الجلفة","18 جيجل","19 سطيف","20 سعيدة",
+      "21 سكيكدة","22 سيدي بلعباس","23 عنابة","24 قالمة","25 قسنطينة","26 المدية","27 مستغانم","28 المسيلة","29 معسكر","30 ورقلة",
+      "31 وهران","32 البيض","33 إليزي","34 برج بوعريريج","35 بومرداس","36 الطارف","37 تندوف","38 تيسمسيلت","39 الوادي","40 خنشلة",
+      "41 سوق أهراس","42 تيبازة","43 ميلة","44 عين الدفلى","45 النعامة","46 عين تموشنت","47 غرداية","48 غليزان","49 تيميمون","50 برج باجي مختار",
+      "51 أولاد جلال","52 بني عباس","53 إن صالح","54 إن قزام","55 تقرت","56 جانت","57 المغير","58 المنيعة"
+    ];
+
+    const ARABIC_TRACKS = [
+      { key: "ar-bem", label: "العربية — BEM", value: "العربية - BEM", year: "الرابعة متوسط (BEM)" },
+      { key: "ar-bac", label: "العربية — البكالوريا", value: "العربية - البكالوريا", year: "الثانوي / البكالوريا" }
+    ];
+
+    const MATH_TRACKS = [
+      { key: "math-1m", label: "الرياضيات — 1 متوسط", value: "الرياضيات - 1 متوسط", year: "الأولى متوسط" },
+      { key: "math-2m", label: "الرياضيات — 2 متوسط", value: "الرياضيات - 2 متوسط", year: "الثانية متوسط" },
+      { key: "math-3m", label: "الرياضيات — 3 متوسط", value: "الرياضيات - 3 متوسط", year: "الثالثة متوسط" },
+      { key: "math-bem", label: "الرياضيات — BEM", value: "الرياضيات - BEM", year: "الرابعة متوسط (BEM)" }
+    ];
+
+    const STORAGE_KEY = "tafawwaq_maana_records_v1";
+    const SHEETS_KEY = "tafawwaq_sheets_url_v1";
+    const WA_KEY = "tafawwaq_whatsapp_num_v1";
+
+    const wilayaSel = document.getElementById("wilaya");
+    WILAYAS.forEach(w => {
+      const opt = document.createElement("option");
+      opt.value = w; opt.textContent = w;
+      wilayaSel.appendChild(opt);
+    });
+
+    function trackUrl(key) {
+      const u = new URL(window.location.href);
+      u.searchParams.set("track", key);
+      return u.toString();
+    }
+
+    function renderTrackButtons(list, containerId) {
+      const box = document.getElementById(containerId);
+      list.forEach(t => {
+        const wrap = document.createElement("div");
+        wrap.style.display = "flex";
+        wrap.style.gap = "4px";
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "btn small";
+        openBtn.textContent = t.label;
+        openBtn.onclick = () => applyTrack(t.key, true);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn small secondary";
+        copyBtn.textContent = "نسخ الرابط";
+        copyBtn.onclick = async () => {
+          await navigator.clipboard?.writeText(trackUrl(t.key));
+          copyBtn.textContent = "تم النسخ";
+          setTimeout(() => copyBtn.textContent = "نسخ الرابط", 1500);
+        };
+
+        wrap.append(openBtn, copyBtn);
+        box.appendChild(wrap);
+      });
+    }
+
+    const ALL_TRACKS = [...ARABIC_TRACKS, ...MATH_TRACKS];
+    let activeTrackKey = "math-bem";
+
+    function applyTrack(key, scroll = false) {
+      const found = ALL_TRACKS.find(t => t.key === key);
+      if (!found) return;
+      activeTrackKey = found.key;
+      document.getElementById("level").value = found.value;
+      document.getElementById("year").value = found.year;
+      document.getElementById("selectedTrack").textContent = "المستوى المحدد حالياً: " + found.label;
+      const u = new URL(window.location.href);
+      u.searchParams.set("track", found.key);
+      history.replaceState(null, "", u.toString());
+      if (scroll) document.getElementById("registerSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    renderTrackButtons(ARABIC_TRACKS, "arabicLinks");
+    renderTrackButtons(MATH_TRACKS, "mathLinks");
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("track")) applyTrack(params.get("track"), false);
+
+    const sheetsInput = document.getElementById("sheetsUrl");
+    sheetsInput.value = localStorage.getItem(SHEETS_KEY) || "";
+    sheetsInput.addEventListener("change", () => localStorage.setItem(SHEETS_KEY, sheetsInput.value.trim()));
+
+    const waInput = document.getElementById("whatsappNumber");
+    waInput.value = localStorage.getItem(WA_KEY) || DEFAULT_WHATSAPP;
+    waInput.addEventListener("change", () => {
+      const clean = waInput.value.replace(/\D/g, "");
+      waInput.value = clean;
+      localStorage.setItem(WA_KEY, clean);
+    });
+
+    function getWhatsappNumber() {
+      return (waInput.value || DEFAULT_WHATSAPP || "").replace(/\D/g, "");
+    }
+
+    function buildWhatsappLink(record) {
+      const num = getWhatsappNumber();
+      const text = [
+        "السلام عليكم، أريد تأكيد التسجيل في منصة تفوق معنا:",
+        record.ref ? `• رقم المرجع: ${record.ref}` : "",
+        `• الاسم واللقب: ${record.firstName} ${record.lastName}`,
+        `• السنة الدراسية: ${record.year}`,
+        `• الولاية: ${record.wilaya}`,
+        `• هاتف الولي: ${record.phone}`,
+        `• المادة والمستوى: ${record.level}`,
+        "• العرض: 100 ألف سنتيم لـ 4 حصص (ساعتان لكل حصة)"
+      ].filter(Boolean).join("\n");
+
+      const encoded = encodeURIComponent(text);
+      return num ? `https://wa.me/${num}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    }
+
+    function readFormData(withRef = true) {
+      return {
+        ref: withRef ? ("TM-" + Math.floor(100000 + Math.random() * 900000)) : "",
+        firstName: document.getElementById("firstName").value.trim(),
+        lastName: document.getElementById("lastName").value.trim(),
+        year: document.getElementById("year").value,
+        wilaya: document.getElementById("wilaya").value,
+        phone: document.getElementById("phone").value.trim(),
+        level: document.getElementById("level").value,
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function showMessage(text, actionsHtml = "") {
+      const msg = document.getElementById("regMsg");
+      document.getElementById("regMsgText").textContent = text;
+      document.getElementById("regMsgActions").innerHTML = actionsHtml;
+      msg.style.display = "block";
+    }
+
+    function loadRecords() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function renderRecords() {
+      const tbody = document.getElementById("recordsBody");
+      const recs = loadRecords();
+      tbody.innerHTML = recs.map(r => `
+        <tr>
+          <td>${r.ref}</td>
+          <td>${r.firstName} ${r.lastName}</td>
+          <td>${r.year}</td>
+          <td>${r.wilaya}</td>
+          <td>${r.phone}</td>
+          <td>${r.level}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="text-align:center;color:#64748b;">لا توجد تسجيلات محفوظة بعد</td></tr>`;
+    }
+
+    document.getElementById("copyCurrentLink").onclick = async () => {
+      await navigator.clipboard?.writeText(trackUrl(activeTrackKey));
+      showMessage("تم نسخ رابط التسجيل الخاص بهذا المستوى.");
+    };
+
+    document.getElementById("sendWhatsappNow").onclick = () => {
+      const form = document.getElementById("regForm");
+      if (!form.reportValidity()) return;
+      const record = readFormData(true);
+      const recs = loadRecords();
+      recs.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(recs));
+      renderRecords();
+      const waUrl = buildWhatsappLink(record);
+      window.open(waUrl, "_blank", "noopener");
+      showMessage(
+        `تم تجهيز رسالة واتساب للتسجيل رقم ${record.ref}.`,
+        `<a class="btn whatsapp small" href="${waUrl}" target="_blank" rel="noopener">فتح واتساب مجدداً</a>`
+      );
+    };
+
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const record = readFormData(true);
+
+      const recs = loadRecords();
+      recs.unshift(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(recs));
+      renderRecords();
+
+      const hook = sheetsInput.value.trim();
+      if (hook) {
+        try {
+          await fetch(hook, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(record)
+          });
+        } catch (_) {}
+      }
+
+      const waUrl = buildWhatsappLink(record);
+      showMessage(
+        `تم تسجيل ${record.firstName} ${record.lastName} بنجاح — رقم المرجع: ${record.ref}`,
+        `<a class="btn whatsapp small" href="${waUrl}" target="_blank" rel="noopener">إرسال التأكيد عبر واتساب</a>`
+      );
+      e.target.reset();
+      applyTrack(activeTrackKey, false);
+    });
+
+    document.getElementById("exportCsv").onclick = () => {
+      const recs = loadRecords();
+      const rows = [["المرجع","الاسم","اللقب","السنة","الولاية","هاتف الولي","المستوى"],
+        ...recs.map(r => [r.ref, r.firstName, r.lastName, r.year, r.wilaya, r.phone, r.level])];
+      const csv = "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "tafawwaq-maana.csv";
+      a.click();
+    };
+
+    document.getElementById("clearData").onclick = () => {
+      if (confirm("هل تريدين مسح السجل المحلي فقط؟")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderRecords();
+      }
+    };
+
+    renderRecords();
+  </script>
+</body>
+</html>
